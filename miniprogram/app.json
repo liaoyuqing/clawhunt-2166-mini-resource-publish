@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pkg-resource/publish/index",
+    "pkg-resource/publish/success",
+    "pkg-resource/mine/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "发布资源",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

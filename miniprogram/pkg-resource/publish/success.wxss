@@ -1,0 +1,8 @@
+.success { background: #fff; border-radius: 20rpx; padding: 60rpx 32rpx 40rpx; margin-top: 40rpx; text-align: center; }
+.success__icon { width: 120rpx; height: 120rpx; line-height: 120rpx; border-radius: 50%; background: #e8f7ef; color: #059669; font-size: 64rpx; margin: 0 auto 24rpx; }
+.success__title { font-size: 40rpx; font-weight: 700; color: #1f2329; }
+.success__hint { margin-top: 16rpx; font-size: 27rpx; color: #059669; }
+.success__id { margin-top: 12rpx; font-size: 23rpx; color: #8b8f96; }
+.success__list { margin-top: 28rpx; padding-top: 24rpx; border-top: 1rpx solid #f2f3f5; }
+.success__item { font-size: 24rpx; color: #5b6069; line-height: 1.9; }
+.actions { margin-top: 40rpx; }

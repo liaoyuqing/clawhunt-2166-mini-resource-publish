@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "tool": "get_simulator_console",
+  "clientName": "dsh-5",
+  "result": "1:[\"[info]\",\"[system]\",\"WeChatLib: 3.17.5 (2026.10.26 13:43:01)\"]\n--\n4:[\"[warn]\",\"[Perf][pkg-resource/publish/index] Page.onLoad took 54ms\"]"
+}
+

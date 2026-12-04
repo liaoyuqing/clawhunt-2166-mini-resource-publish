@@ -1,0 +1,67 @@
+$ npm run test:verbose
+
+> clawhunt-2166-mini-resource-publish@1.0.0 test:verbose
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 C:/tmp/v2166/repo
+
+ ✓ tests/form.spec.ts > 一句话描述校验 > 实时字数按输入字符计数 2ms
+ ✓ tests/form.spec.ts > 一句话描述校验 > 9 字判为过短，10 字通过 0ms
+ ✓ tests/form.spec.ts > 一句话描述校验 > 201 字判为超长 0ms
+ ✓ tests/form.spec.ts > 一句话描述校验 > 全空白视为未填写 0ms
+ ✓ tests/form.spec.ts > 第 2 步表单校验 > 空表单必填项全部报错 1ms
+ ✓ tests/form.spec.ts > 第 2 步表单校验 > 合法表单通过 0ms
+ ✓ tests/form.spec.ts > 第 2 步表单校验 > 图片超过 6 张报错 0ms
+ ✓ tests/form.spec.ts > AI 标记基础操作 > clearAiMark 移除指定字段且不动其他 1ms
+ ✓ tests/form.spec.ts > AI 标记基础操作 > hasAiMark 判定 0ms
+ ✓ tests/form.spec.ts > 联系方式识别 > 手机号/邮箱/微信命中 2ms
+ ✓ tests/form.spec.ts > 联系方式识别 > scanContactFields 定位到描述字段 1ms
+ ✓ tests/form.spec.ts > 联系方式识别 > contactFields 过滤非法键并去重 0ms
+ ✓ tests/ai-mark.spec.ts > AC2 用户修改 AI 预填字段后该字段的 AI 标记消失 > 预填后 title 带 AI 标记 4ms
+ ✓ tests/ai-mark.spec.ts > AC2 用户修改 AI 预填字段后该字段的 AI 标记消失 > 修改 title 后 title 的 AI 标记消失，其他字段标记保留 1ms
+ ✓ tests/ai-mark.spec.ts > AC2 用户修改 AI 预填字段后该字段的 AI 标记消失 > 同时修改多个字段，逐个清除对应标记 1ms
+ ✓ tests/ai-mark.spec.ts > AC2 用户修改 AI 预填字段后该字段的 AI 标记消失 > 未修改的字段标记保持不变 1ms
+ ✓ tests/ai-mark.spec.ts > 缺失字段与降级 > missingFields 记为缺失字段 0ms
+ ✓ tests/ai-mark.spec.ts > 缺失字段与降级 > degraded=true 全部字段标缺失并提示手动完善 0ms
+ ✓ tests/ai-mark.spec.ts > 缺失字段与降级 > 编辑缺失字段后该字段移出 missing 0ms
+ ✓ tests/ai-mark.spec.ts > 从我的发布进入编辑 > 直接进第 2 步并回显数据 0ms
+ ✓ tests/prefill.spec.ts > AI 预填最长等待 10 秒 > 超时常量为 10000 毫秒 5ms
+ ✓ tests/prefill.spec.ts > AI 预填最长等待 10 秒 > 正常返回时使用真实结果、非降级 4ms
+ ✓ tests/prefill.spec.ts > AI 预填最长等待 10 秒 > 超过 10 秒未返回判定超时并降级 3ms
+ ✓ tests/prefill.spec.ts > AI 预填最长等待 10 秒 > 后端返回 degraded=true 时按降级处理 1ms
+ ✓ tests/prefill.spec.ts > AI 预填最长等待 10 秒 > 请求异常按降级处理 1ms
+ ✓ tests/submit.spec.ts > AC4 409 疑似重复确认后请求参数带 force=true > 首次请求 force=false 2ms
+ ✓ tests/submit.spec.ts > AC4 409 疑似重复确认后请求参数带 force=true > 收到 409 且用户确认后，以 force=true 重提，最终请求带 force 2ms
+ ✓ tests/submit.spec.ts > AC4 409 疑似重复确认后请求参数带 force=true > 收到 409 但用户取消时不重提，只有一次请求 0ms
+ ✓ tests/submit.spec.ts > AC4 409 疑似重复确认后请求参数带 force=true > 用户确认后重提仍失败，返回 error 1ms
+ ✓ tests/submit.spec.ts > CONTACT_NOT_ALLOWED 命中字段 > 返回命中字段供页面标红 2ms
+ ✓ tests/submit.spec.ts > 正常提交 > 一次成功返回 resourceId 0ms
+ ✓ tests/autosave.spec.ts > AC3 表单每 10 秒写入本地缓存，重新进入可恢复 > 自动保存间隔为 10000 毫秒 6ms
+ ✓ tests/autosave.spec.ts > AC3 表单每 10 秒写入本地缓存，重新进入可恢复 > 未到 10 秒不写入，满 10 秒后写入一次 3ms
+ ✓ tests/autosave.spec.ts > AC3 表单每 10 秒写入本地缓存，重新进入可恢复 > 每 10 秒重复写入，30 秒内共 3 次 3ms
+ ✓ tests/autosave.spec.ts > AC3 表单每 10 秒写入本地缓存，重新进入可恢复 > 异常退出后重新进入可恢复同样的表单与步骤 2ms
+ ✓ tests/autosave.spec.ts > AC3 表单每 10 秒写入本地缓存，重新进入可恢复 > 损坏的缓存不抛错，返回 null 1ms
+ ✓ tests/autosave.spec.ts > AC3 表单每 10 秒写入本地缓存，重新进入可恢复 > clearDraft 清空后无法恢复 0ms
+ ✓ tests/autosave.spec.ts > AC3 表单每 10 秒写入本地缓存，重新进入可恢复 > stop 之后不再写入 1ms
+ ✓ tests/entry.spec.ts > 页面入口参数解析 > 默认值 3ms
+ ✓ tests/entry.spec.ts > 页面入口参数解析 > 编辑模式 resourceId 0ms
+ ✓ tests/entry.spec.ts > 页面入口参数解析 > 非法 prefill 回退 normal 0ms
+ ✓ tests/entry.spec.ts > 页面入口参数解析 > 合法 prefill degraded 生效 0ms
+ ✓ tests/entry.spec.ts > 页面入口参数解析 > 提交场景 duplicate 生效 0ms
+ ✓ tests/entry.spec.ts > 页面入口参数解析 > 负延迟回退 0 0ms
+ ✓ tests/config.spec.ts > 配置只从环境变量读取，缺失即 ConfigError > 三项齐全时正常返回配置 3ms
+ ✓ tests/config.spec.ts > 配置只从环境变量读取，缺失即 ConfigError > 缺 RESOURCE_API_BASE_URL 抛 ConfigError 1ms
+ ✓ tests/config.spec.ts > 配置只从环境变量读取，缺失即 ConfigError > 缺 RESOURCE_APP_ID 抛 ConfigError 1ms
+ ✓ tests/config.spec.ts > 配置只从环境变量读取，缺失即 ConfigError > 空字符串等于缺失，抛 ConfigError 0ms
+ ✓ tests/config.spec.ts > 配置只从环境变量读取，缺失即 ConfigError > 超时非数字抛 ConfigError 1ms
+ ✓ tests/config.spec.ts > 配置只从环境变量读取，缺失即 ConfigError > 绝不使用默认值：空环境直接抛错 0ms
+ ✓ tests/config.spec.ts > 配置只从环境变量读取，缺失即 ConfigError > getConfig 带缓存，reset 后可重取 1ms
+
+ Test Files  7 passed (7)
+      Tests  51 passed (51)
+   Start at  11:02:01
+   Duration  1.83s (import 36%, transform 29%, tests 20%, worker 15%)
+
+
+exit_code=0

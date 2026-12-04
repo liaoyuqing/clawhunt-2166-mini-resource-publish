@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="success">
+    <view class="success__icon">✓</view>
+    <view class="success__title">提交成功</view>
+    <view class="success__hint">审核通过后将在资源大厅展示</view>
+    <view class="success__id" wx:if="{{resourceId}}">资源编号：{{resourceId}}</view>
+    <view class="success__list">
+      <view class="success__item">状态：待审核</view>
+      <view class="success__item">预计 1–2 个工作日完成审核</view>
+    </view>
+  </view>
+  <view class="actions">
+    <t-button id="btn-view-mine" theme="primary" block size="large" bind:tap="onViewMine">查看我的发布</t-button>
+  </view>
+</view>

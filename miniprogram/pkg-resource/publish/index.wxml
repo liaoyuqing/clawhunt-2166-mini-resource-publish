@@ -1,0 +1,191 @@
+<view class="page">
+  <!-- 第 1 步：一句话描述 -->
+  <block wx:if="{{step === 1}}">
+    <view class="hero">
+      <view class="hero__title">一句话描述你要发布的资源</view>
+      <view class="hero__sub">说说你能提供什么、需要什么，AI 会帮你整理成完整表单</view>
+    </view>
+
+    <view class="card">
+      <t-textarea
+        class="one-liner"
+        value="{{oneLiner}}"
+        maxlength="200"
+        autosize="{{true}}"
+        placeholder="例如：我们园区有一批闲置的共享会议室，想对接需要小型路演的创业团队……"
+        bind:change="onOneLinerInput"
+      />
+      <view class="counter-row">
+        <text class="counter {{oneLinerError ? 'counter--error' : ''}}">{{oneLinerCount}}/200</text>
+      </view>
+      <view class="error-text" wx:if="{{oneLinerError}}">{{oneLinerError}}</view>
+
+      <view class="examples">
+        <view class="examples__label">试试这些例子（虚构示例，点击填入）</view>
+        <view
+          wx:for="{{examples}}"
+          wx:key="index"
+          class="example"
+          data-index="{{index}}"
+          bind:tap="onExampleTap"
+        >
+          <text class="example__text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-box" wx:if="{{prefillLoading}}">
+      <t-loading theme="circular" size="40rpx" />
+      <text class="loading-box__text">{{prefillText}}</text>
+    </view>
+
+    <view class="actions">
+      <t-button
+        id="btn-ai-prefill"
+        theme="primary"
+        block
+        size="large"
+        loading="{{prefillLoading}}"
+        disabled="{{prefillLoading}}"
+        bind:tap="onAiPrefill"
+      >AI 帮我填写</t-button>
+      <view class="skip" id="btn-skip" bind:tap="onSkip">跳过，手动填写</view>
+    </view>
+  </block>
+
+  <!-- 第 2 步：确认并完善 -->
+  <block wx:else>
+    <view class="step-head">
+      <view class="step-head__back" bind:tap="onBackStep1">‹ 上一步</view>
+      <view class="step-head__title">确认并完善</view>
+    </view>
+
+    <t-notice-bar
+      wx:if="{{degraded}}"
+      id="degraded-tip"
+      theme="warning"
+      visible="{{true}}"
+      content="AI 暂时不可用，请手动完善"
+    />
+
+    <view class="card field {{missingMap.type ? 'field--missing' : ''}} {{contactMap.type ? 'field--danger' : ''}}">
+      <view class="field__label">
+        <text>资源类型<text class="req">*</text></text>
+        <text class="ai-badge" wx:if="{{aiMarkedMap.type}}">AI 已填写，请核对</text>
+      </view>
+      <t-radio-group value="{{form.type}}" bind:change="onTypeChange" class="radio-row">
+        <t-radio wx:for="{{typeOptions}}" wx:key="value" value="{{item.value}}" label="{{item.label}}" />
+      </t-radio-group>
+      <view class="error-text" wx:if="{{errors.type}}">{{errors.type}}</view>
+    </view>
+
+    <view class="card field {{missingMap.category ? 'field--missing' : ''}} {{contactMap.category ? 'field--danger' : ''}}">
+      <view class="field__label">
+        <text>分类<text class="req">*</text></text>
+        <text class="ai-badge" wx:if="{{aiMarkedMap.category}}">AI 已填写，请核对</text>
+      </view>
+      <picker mode="selector" range="{{categoryOptions}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker {{form.category ? '' : 'picker--empty'}}">
+          <text>{{form.category || '请选择分类'}}</text>
+          <text class="picker__arrow">›</text>
+        </view>
+      </picker>
+      <view class="error-text" wx:if="{{errors.category}}">{{errors.category}}</view>
+    </view>
+
+    <view class="card field {{missingMap.title ? 'field--missing' : ''}} {{contactMap.title ? 'field--danger' : ''}}">
+      <view class="field__label">
+        <text>标题<text class="req">*</text></text>
+        <text class="ai-badge" wx:if="{{aiMarkedMap.title}}">AI 已填写，请核对</text>
+      </view>
+      <t-input
+        value="{{form.title}}"
+        maxlength="50"
+        placeholder="一句话概括资源"
+        borderless
+        bind:change="onTitleInput"
+      />
+      <view class="error-text" wx:if="{{errors.title}}">{{errors.title}}</view>
+    </view>
+
+    <view class="card field {{missingMap.description ? 'field--missing' : ''}} {{contactMap.description ? 'field--danger' : ''}}">
+      <view class="field__label">
+        <text>描述<text class="req">*</text></text>
+        <text class="ai-badge" wx:if="{{aiMarkedMap.description}}">AI 已填写，请核对</text>
+      </view>
+      <t-textarea
+        value="{{form.description}}"
+        maxlength="1000"
+        autosize="{{true}}"
+        placeholder="补充资源详情、适用对象与合作方式（请勿填写联系方式）"
+        bind:change="onDescInput"
+      />
+      <view class="error-text" wx:if="{{errors.description}}">{{errors.description}}</view>
+      <view class="error-text" wx:if="{{contactError}}">{{contactError}}</view>
+    </view>
+
+    <view class="card field {{missingMap.industryTags ? 'field--missing' : ''}} {{contactMap.industryTags ? 'field--danger' : ''}}">
+      <view class="field__label">
+        <text>行业标签</text>
+        <text class="ai-badge" wx:if="{{aiMarkedMap.industryTags}}">AI 已填写，请核对</text>
+      </view>
+      <view class="tag-picker">
+        <view
+          wx:for="{{industryTagOptions}}"
+          wx:key="*this"
+          class="tag-chip {{tagOnMap[item] ? 'tag-chip--on' : ''}}"
+          data-tag="{{item}}"
+          bind:tap="onTagToggle"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <view class="card field {{missingMap.images ? 'field--missing' : ''}} {{contactMap.images ? 'field--danger' : ''}}">
+      <view class="field__label">
+        <text>图片（最多 6 张）</text>
+        <text class="ai-badge" wx:if="{{aiMarkedMap.images}}">AI 已填写，请核对</text>
+      </view>
+      <view class="img-grid">
+        <view wx:for="{{form.images}}" wx:key="index" class="img-item">
+          <image class="img-item__img" src="{{item}}" mode="aspectFill" />
+          <view class="img-item__del" data-index="{{index}}" bind:tap="onRemoveImage">×</view>
+        </view>
+        <view class="img-add" wx:if="{{form.images.length < 6}}" id="btn-add-image" bind:tap="onAddImage">
+          <text class="img-add__plus">+</text>
+          <text class="img-add__text">添加图片</text>
+        </view>
+      </view>
+      <view class="error-text" wx:if="{{errors.images}}">{{errors.images}}</view>
+    </view>
+
+    <view class="card field {{missingMap.validityDays ? 'field--missing' : ''}} {{contactMap.validityDays ? 'field--danger' : ''}}">
+      <view class="field__label">
+        <text>有效期<text class="req">*</text></text>
+        <text class="ai-badge" wx:if="{{aiMarkedMap.validityDays}}">AI 已填写，请核对</text>
+      </view>
+      <t-radio-group value="{{form.validityDays}}" bind:change="onValidityChange" class="radio-row">
+        <t-radio wx:for="{{validityLabels}}" wx:key="value" value="{{item.value}}" label="{{item.label}}" />
+      </t-radio-group>
+      <view class="error-text" wx:if="{{errors.validityDays}}">{{errors.validityDays}}</view>
+    </view>
+
+    <view class="saved-hint" wx:if="{{savedHint}}">{{savedHint}}</view>
+
+    <view class="footer">
+      <t-button class="footer__btn" theme="default" size="large" bind:tap="onSaveDraft">存草稿</t-button>
+      <t-button class="footer__btn footer__btn--main" theme="primary" size="large" loading="{{submitting}}" disabled="{{submitting}}" bind:tap="onSubmit">提交审核</t-button>
+    </view>
+
+    <!-- 409 疑似重复确认弹窗 -->
+    <view class="dialog-mask" wx:if="{{duplicateVisible}}">
+      <view class="dialog">
+        <view class="dialog__title">疑似重复发布</view>
+        <view class="dialog__body">系统检测到与你已发布的资源相似，是否仍要提交审核？</view>
+        <view class="dialog__actions">
+          <view class="dialog__btn" id="dialog-cancel" bind:tap="onDuplicateCancel">再想想</view>
+          <view class="dialog__btn dialog__btn--primary" id="dialog-confirm" bind:tap="onDuplicateConfirm">继续提交</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

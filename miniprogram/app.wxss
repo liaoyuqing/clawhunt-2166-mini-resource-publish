@@ -1,0 +1,9 @@
+page {
+  background: #f5f6f7;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #1f2329;
+}
+.page {
+  padding: 24rpx 24rpx 48rpx;
+  box-sizing: border-box;
+}

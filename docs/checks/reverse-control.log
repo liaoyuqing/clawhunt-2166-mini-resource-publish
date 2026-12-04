@@ -1,0 +1,51 @@
+## 反向对照 1：把 clearAiMark 改成不清除（恒返回原标记）后跑 AC2 用例
+$ edit form.ts clearAiMark -> marked.slice(); npm test -- tests/ai-mark.spec.ts
+exit_code=1
+     × 修改 title 后 title 的 AI 标记消失，其他字段标记保留 27ms
+     × 同时修改多个字段，逐个清除对应标记 5ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/ai-mark.spec.ts > AC2 用户修改 AI 预填字段后该字段的 AI 标记消失 > 修改 title 后 title 的 AI 标记消失，其他字段标记保留
+AssertionError: expected [ 'type', 'category', 'title', …(3) ] to not include 'title'
+ FAIL  tests/ai-mark.spec.ts > AC2 用户修改 AI 预填字段后该字段的 AI 标记消失 > 同时修改多个字段，逐个清除对应标记
+
+## 反向对照 2：把自动保存间隔改成 5000ms 后跑 AC3 用例
+$ edit autosave.ts AUTOSAVE_INTERVAL_MS -> 5000; npm test -- tests/autosave.spec.ts
+exit_code=1
+     × 自动保存间隔为 10000 毫秒 19ms
+     × 未到 10 秒不写入，满 10 秒后写入一次 5ms
+     × 每 10 秒重复写入，30 秒内共 3 次 3ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/autosave.spec.ts > AC3 表单每 10 秒写入本地缓存，重新进入可恢复 > 自动保存间隔为 10000 毫秒
+AssertionError: expected 5000 to be 10000 // Object.is equality
+
+## 反向对照 3：把 409 重提的 force 改成 false 后跑 AC4 用例
+$ edit submit.ts second payload force -> false; npm test -- tests/submit.spec.ts
+exit_code=1
+     × 收到 409 且用户确认后，以 force=true 重提，最终请求带 force 32ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/submit.spec.ts > AC4 409 疑似重复确认后请求参数带 force=true > 收到 409 且用户确认后，以 force=true 重提，最终请求带 force
+AssertionError: expected false to be true // Object.is equality
+
+## 反向对照 4：把缺失配置改成返回默认值后跑配置用例
+$ edit env.ts readEnv -> return 'default-value'; npm test -- tests/config.spec.ts
+exit_code=1
+     × 缺 RESOURCE_API_BASE_URL 抛 ConfigError 10ms
+     × 空字符串等于缺失，抛 ConfigError 2ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/config.spec.ts > 配置只从环境变量读取，缺失即 ConfigError > 缺 RESOURCE_API_BASE_URL 抛 ConfigError
+AssertionError: expected function to throw an error, but it didn't
+ FAIL  tests/config.spec.ts > 配置只从环境变量读取，缺失即 ConfigError > 空字符串等于缺失，抛 ConfigError
+
+## 还原后全量复跑
+$ npm test
+exit_code=0
+ Test Files  7 passed (7)
+      Tests  51 passed (51)

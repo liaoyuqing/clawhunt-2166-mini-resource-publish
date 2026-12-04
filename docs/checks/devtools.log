@@ -1,0 +1,17 @@
+[wechatide] devtools verification log  (skill 0.3.11, isolation slot dsh-5, skill versionRelation=equal)
+
+1) project_import        : success=true alreadyImported=false projectName=clawhunt-2166-mini-resource-publish path=C:\tmp\v2166\repo
+2) open_project_window   : success=true type=newopen winId=s1
+3) simulator_refresh     : success=true
+4) get_simulator_console --command "grep -n ." : 2 entries, 0 error-level entries
+     [info][system] WeChatLib: 3.17.5 (2026.10.26 13:43:01)
+     [warn][Perf][pkg-resource/publish/index] Page.onLoad took 54ms
+5) get_simulator_network --command "grep -n ." : only WeChat SDK self-report traffic (report-online.sh.wxgateway.com/SdkReport, business_id=19)
+     business API POST /api/mini/resources/prefill 与 POST /api/mini/resources 均为进程内 mock，无真实出网请求
+
+Pages opened for the 5 AC1 screenshots (raw UTF-8 Chinese in --query; percent-encoded values get double-encoded by the CLI and must not be used):
+  pkg-resource/publish/index?text=<示例一句话>                                   -> AC1-1 第 1 步：示例文案已填入、计数 48/200、示例卡片与按钮齐全
+  pkg-resource/publish/index?text=<示例一句话>&autofill=1&latency=300            -> AC1-2 第 2 步：AI 预填完成，四个字段旁「AI 已填写，请核对」
+  pkg-resource/publish/index?text=<示例一句话>&autofill=1&prefill=degraded       -> AC1-3 降级：橙条「AI 暂时不可用，请手动完善」+ 全字段缺失虚线高亮
+  pkg-resource/publish/index?text=<示例一句话>&autofill=1&submit=contact&autosubmit=1 -> AC1-4 联系方式：描述框红框 + 「请勿填写联系方式，对接由平台工作人员协助」
+  pkg-resource/publish/index?text=<示例一句话>&autofill=1&submit=ok&autosubmit=1 -> AC1-5 提交成功页：「审核通过后将在资源大厅展示」+「查看我的发布」

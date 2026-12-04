@@ -1,0 +1,7 @@
+$ npm run typecheck
+
+> clawhunt-2166-mini-resource-publish@1.0.0 typecheck
+> tsc --noEmit
+
+
+exit_code=0

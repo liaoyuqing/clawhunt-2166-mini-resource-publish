@@ -1,0 +1,9 @@
+$ npm run build:npm
+
+> clawhunt-2166-mini-resource-publish@1.0.0 build:npm
+> node scripts/build-npm.mjs
+
+[build-npm] tdesign-miniprogram@1.18.0 → miniprogram/miniprogram_npm/tdesign-miniprogram
+[build-npm] 产物文件数 1191，总字节 1533408
+
+exit_code=0

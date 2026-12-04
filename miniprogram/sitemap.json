@@ -1,0 +1,9 @@
+{
+  "desc": "sitemap 由页面自述",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+$ npm run verify
+
+> clawhunt-2166-mini-resource-publish@1.0.0 verify
+> npm run build:npm && npm run typecheck && npm run test
+
+
+> clawhunt-2166-mini-resource-publish@1.0.0 build:npm
+> node scripts/build-npm.mjs
+
+[build-npm] tdesign-miniprogram@1.18.0 → miniprogram/miniprogram_npm/tdesign-miniprogram
+[build-npm] 产物文件数 1191，总字节 1533408
+
+> clawhunt-2166-mini-resource-publish@1.0.0 typecheck
+> tsc --noEmit
+
+
+> clawhunt-2166-mini-resource-publish@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/tmp/v2166/repo
+
+ ✓ tests/config.spec.ts (7 tests) 7ms
+ ✓ tests/prefill.spec.ts (5 tests) 15ms
+ ✓ tests/ai-mark.spec.ts (8 tests) 10ms
+ ✓ tests/autosave.spec.ts (7 tests) 14ms
+ ✓ tests/submit.spec.ts (6 tests) 10ms
+ ✓ tests/form.spec.ts (12 tests) 12ms
+ ✓ tests/entry.spec.ts (6 tests) 6ms
+
+ Test Files  7 passed (7)
+      Tests  51 passed (51)
+   Start at  11:02:13
+   Duration  1.95s (import 39%, transform 25%, tests 21%, worker 14%)
+
+
+exit_code=0

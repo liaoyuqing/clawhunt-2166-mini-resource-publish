@@ -1,0 +1,9 @@
+.mine-head { display: flex; align-items: center; justify-content: space-between; padding: 8rpx 4rpx 20rpx; }
+.mine-head__title { font-size: 34rpx; font-weight: 700; }
+.list { background: #fff; border-radius: 20rpx; overflow: hidden; }
+.row { display: flex; align-items: center; padding: 26rpx 24rpx; border-bottom: 1rpx solid #f2f3f5; }
+.row:last-child { border-bottom: none; }
+.row__main { flex: 1; }
+.row__title { font-size: 28rpx; font-weight: 600; color: #1f2329; }
+.row__meta { margin-top: 8rpx; font-size: 22rpx; color: #8b8f96; }
+.row__edit { color: #0052d9; font-size: 26rpx; padding: 8rpx 12rpx; }
