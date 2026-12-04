@@ -1,7 +1,6 @@
-{
-  "ok": true,
-  "tool": "get_simulator_console",
-  "clientName": "dsh-5",
-  "result": "1:[\"[info]\",\"[system]\",\"WeChatLib: 3.17.5 (2026.10.26 13:43:01)\"]\n--\n4:[\"[warn]\",\"[Perf][pkg-resource/publish/index] Page.onLoad took 54ms\"]"
-}
+[wechatide] get_simulator_console --command "grep -n ."  (skill 0.3.11, isolation slot dsh-5)
 
+1:["[info]","[system]","WeChatLib: 3.17.5 (2026.10.26 13:43:01)"]
+4:["[warn]","[Perf][pkg-resource/publish/index] Page.onLoad took 54ms"]
+
+结论：整个取证会话 console 共 2 条，0 条 error / 0 条 warn 级业务报错（仅 1 条 info 与 1 条性能提示）。
